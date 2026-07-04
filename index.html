@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تایمر مطالعه‌ی همتا 🌿</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+/* ===================== Neo-Brutalism Theme ===================== */
+:root{
+  --cream:#F5F0E1;
+  --cream2:#EFE6D0;
+  --olive:#6B7A3D;
+  --olive2:#7C8F4A;
+  --ink:#1A1A1A;
+  --brown:#2B2A1F;
+  --accent:#E8A33D;   /* زرد/نارنجی خاکی */
+  --danger:#C94F2E;
+  --ok:#4F7A3D;
+  --shadow:6px 6px 0px var(--ink);
+  --shadow-sm:3px 3px 0px var(--ink);
+  --radius:6px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Vazirmatn",Tahoma,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  min-height:100vh;
+  padding:16px 12px 80px;
+  background-image:radial-gradient(var(--cream2) 2px, transparent 2px);
+  background-size:26px 26px;
+}
+.wrap{max-width:760px;margin:0 auto}
+
+/* ---------- Header ---------- */
+header{
+  background:var(--olive);
+  border:4px solid var(--ink);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px 20px;
+  margin-bottom:22px;
+  text-align:center;
+  animation:throwIn .45s cubic-bezier(.2,1.6,.4,1) both;
+}
+header h1{
+  color:var(--cream);
+  font-weight:900;
+  font-size:clamp(1.4rem,5vw,2.1rem);
+  letter-spacing:-.5px;
+  text-shadow:3px 3px 0 var(--ink);
+}
+header p{color:var(--cream2);font-weight:700;font-size:.85rem;margin-top:4px}
+
+/* ---------- Tabs ---------- */
+nav{
+  display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;
+}
+.tab-btn{
+  flex:1;min-width:110px;
+  font-family:inherit;font-weight:800;font-size:.95rem;
+  background:var(--cream2);color:var(--ink);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:11px 8px;cursor:pointer;
+  transition:transform .08s,box-shadow .08s,background .12s;
+}
+.tab-btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.tab-btn.active{background:var(--olive2);color:var(--cream);box-shadow:var(--shadow-sm)}
+
+/* ---------- Cards / Sections ---------- */
+.card{
+  background:var(--cream2);
+  border:3px solid var(--ink);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+  padding:18px;
+  margin-bottom:20px;
+  animation:throwIn .4s cubic-bezier(.2,1.6,.4,1) both;
+}
+.card h2{
+  font-size:1.15rem;font-weight:900;margin-bottom:14px;
+  display:inline-block;
+  background:var(--accent);
+  border:3px solid var(--ink);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:4px 14px;
+}
+.card h2.olive{background:var(--olive2);color:var(--cream)}
+hr.fat{border:none;border-top:4px solid var(--ink);margin:20px 0}
+
+/* ---------- Inputs ---------- */
+label{display:block;font-weight:800;font-size:.88rem;margin:10px 0 5px}
+input[type=text],input[type=number],textarea,select{
+  width:100%;
+  font-family:inherit;font-size:1rem;font-weight:700;
+  background:var(--cream);color:var(--ink);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  padding:10px 12px;
+  box-shadow:var(--shadow-sm);
+  outline:none;
+  transition:transform .08s,box-shadow .08s;
+}
+input:focus,textarea:focus,select:focus{background:#fff;transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}
+textarea{resize:vertical;min-height:64px}
+input[type=range]{
+  width:100%;appearance:none;height:14px;
+  background:var(--cream);border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);cursor:pointer;
+}
+input[type=range]::-webkit-slider-thumb{
+  appearance:none;width:28px;height:28px;
+  background:var(--olive2);border:3px solid var(--ink);border-radius:4px;
+  box-shadow:2px 2px 0 var(--ink);cursor:grab;
+}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1;min-width:120px}
+.row-tight>*{min-width:70px}
+
+/* ---------- Buttons ---------- */
+.btn{
+  font-family:inherit;font-weight:900;font-size:1rem;
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:12px 22px;cursor:pointer;
+  background:var(--cream);color:var(--ink);
+  transition:transform .08s,box-shadow .08s;
+  user-select:none;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn-start{background:var(--olive2);color:var(--cream);font-size:1.15rem;box-shadow:var(--shadow)}
+.btn-start:active{box-shadow:2px 2px 0 var(--ink)}
+.btn-pause{background:var(--accent)}
+.btn-stop{background:var(--danger);color:var(--cream)}
+.btn-block{width:100%}
+.btn-sm{padding:7px 14px;font-size:.85rem}
+.btn-ghost{background:var(--cream2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:disabled:active{transform:none;box-shadow:var(--shadow-sm)}
+
+/* ---------- Timer ---------- */
+.timer-box{
+  background:var(--olive);
+  border:4px solid var(--ink);
+  border-radius:var(--radius);
+  box-shadow:8px 8px 0 var(--ink);
+  padding:28px 12px;
+  text-align:center;
+  margin:20px 0;
+}
+.timer-display{
+  direction:ltr;
+  font-variant-numeric:tabular-nums;
+  font-size:clamp(3rem,14vw,5.2rem);
+  font-weight:900;
+  color:var(--cream);
+  text-shadow:4px 4px 0 var(--ink);
+  letter-spacing:2px;
+  line-height:1.1;
+}
+.timer-sub{
+  display:inline-block;margin-top:10px;
+  background:var(--cream);border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:4px 16px;font-weight:800;font-size:.95rem;
+}
+.timer-state{
+  display:inline-block;margin-top:10px;margin-inline-start:8px;
+  border:3px solid var(--ink);border-radius:var(--radius);
+  padding:4px 12px;font-weight:800;font-size:.85rem;
+  box-shadow:var(--shadow-sm);
+}
+.st-running{background:var(--accent)}
+.st-paused{background:var(--cream2)}
+.timer-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+
+/* ---------- Session list ---------- */
+.session-item{
+  background:var(--cream);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:12px 14px;margin-bottom:12px;
+  animation:throwIn .35s cubic-bezier(.2,1.6,.4,1) both;
+}
+.session-item .head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.session-item .title{font-weight:900;font-size:1rem}
+.badge{
+  display:inline-block;background:var(--olive2);color:var(--cream);
+  border:2px solid var(--ink);border-radius:4px;
+  padding:2px 10px;font-weight:800;font-size:.82rem;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.badge.acc{background:var(--accent);color:var(--ink)}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin-top:10px}
+.mini-grid label{margin:0 0 3px;font-size:.75rem}
+.mini-grid input{padding:7px 8px;font-size:.92rem;box-shadow:2px 2px 0 var(--ink)}
+.pct-auto{font-size:.78rem;font-weight:700;margin-top:4px;color:var(--brown)}
+.del-x{
+  background:var(--danger);color:var(--cream);
+  border:2px solid var(--ink);border-radius:4px;
+  font-family:inherit;font-weight:900;font-size:.8rem;
+  padding:3px 10px;cursor:pointer;box-shadow:2px 2px 0 var(--ink);
+  transition:transform .08s,box-shadow .08s;
+}
+.del-x:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.empty-msg{
+  border:3px dashed var(--ink);border-radius:var(--radius);
+  padding:16px;text-align:center;font-weight:800;color:var(--brown);
+  background:var(--cream);
+}
+
+/* ---------- Report ---------- */
+.report-raw{
+  direction:rtl;
+  white-space:pre-wrap;
+  font-family:inherit;font-weight:700;font-size:.95rem;line-height:1.9;
+  background:var(--cream);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:16px;
+  margin-top:12px;
+}
+.report-card{
+  background:var(--cream);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  padding:14px 16px;margin-bottom:12px;
+  animation:throwIn .35s cubic-bezier(.2,1.6,.4,1) both;
+}
+.report-card .line{font-weight:800;font-size:.95rem;padding:3px 0;line-height:1.8}
+.report-card.total{background:var(--olive2);color:var(--cream)}
+.report-card.total .line{color:var(--cream)}
+.report-date-banner{
+  text-align:center;background:var(--accent);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);
+  font-weight:900;font-size:1.05rem;
+  padding:8px;margin-bottom:14px;
+}
+.copy-ok{
+  display:none;margin-inline-start:10px;
+  background:var(--ok);color:var(--cream);
+  border:2px solid var(--ink);border-radius:4px;
+  padding:3px 10px;font-weight:800;font-size:.8rem;
+}
+/* ---------- History ---------- */
+.hist-item{
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  background:var(--cream);border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:12px 14px;margin-bottom:10px;
+  cursor:pointer;font-weight:800;
+  transition:transform .08s,box-shadow .08s;
+}
+.hist-item:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+
+/* ---------- Animations ---------- */
+@keyframes throwIn{
+  0%{transform:translateY(26px) scale(.92);opacity:0}
+  70%{transform:translateY(-4px) scale(1.02);opacity:1}
+  100%{transform:translateY(0) scale(1)}
+}
+@keyframes shakePop{
+  0%{transform:scale(1)}
+  25%{transform:scale(1.06) rotate(-2deg)}
+  50%{transform:scale(.97) rotate(2deg)}
+  75%{transform:scale(1.03) rotate(-1deg)}
+  100%{transform:scale(1)}
+}
+.shake{animation:shakePop .35s ease}
+@keyframes blinkColon{50%{opacity:.35}}
+.timer-display.running .colon{animation:blinkColon 1s steps(1) infinite}
+
+section.tab{display:none}
+section.tab.active{display:block}
+
+.toast{
+  position:fixed;bottom:18px;right:50%;transform:translateX(50%);
+  background:var(--ink);color:var(--cream);
+  border:3px solid var(--ink);border-radius:var(--radius);
+  box-shadow:4px 4px 0 var(--olive2);
+  padding:10px 22px;font-weight:800;font-size:.9rem;
+  z-index:99;display:none;
+}
+.toast.show{display:block;animation:throwIn .3s cubic-bezier(.2,1.6,.4,1)}
+
+@media(max-width:480px){
+  body{padding:10px 8px 70px}
+  .card{padding:14px}
+  .tab-btn{min-width:46%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>تایمر مطالعه‌ی همتا 🌿</h1>
+    <p>بشین، تایمر بزن، بخون. بقیه‌اش با من 💪</p>
+  </header>
+
+  <nav>
+    <button class="tab-btn active" data-tab="timer">⏱ تایمر</button>
+    <button class="tab-btn" data-tab="entry">📝 افزودن گزارش</button>
+    <button class="tab-btn" data-tab="report">📊 گزارش امروز</button>
+    <button class="tab-btn" data-tab="history">🗂 تاریخچه</button>
+  </nav>
+
+  <!-- ================= TAB: TIMER ================= -->
+  <section class="tab active" id="tab-timer">
+    <div class="card">
+      <h2 class="olive">درس جدید</h2>
+      <div class="row">
+        <div>
+          <label for="inpSubject">📖 نام درس</label>
+          <input type="text" id="inpSubject" placeholder="مثلاً: ریاضی۱" list="subjectList">
+          <datalist id="subjectList"></datalist>
+        </div>
+        <div>
+          <label for="inpTopic">🪺 مبحث / درس جزئی‌تر</label>
+          <input type="text" id="inpTopic" placeholder="مثلاً: اتحادها">
+        </div>
+      </div>
+    </div>
+
+    <div class="timer-box">
+      <div class="timer-display" id="timerDisplay">00<span class="colon">:</span>00<span class="colon">:</span>00</div>
+      <div>
+        <span class="timer-sub" id="timerSubject" style="display:none"></span>
+        <span class="timer-state" id="timerState" style="display:none"></span>
+      </div>
+    </div>
+
+    <div class="timer-actions">
+      <button class="btn btn-start" id="btnStart">▶ شروع</button>
+      <button class="btn btn-pause" id="btnPause" style="display:none">⏸ توقف موقت</button>
+      <button class="btn btn-start" id="btnResume" style="display:none">▶ ادامه</button>
+      <button class="btn btn-stop" id="btnStop" style="display:none">⏹ پایان جلسه</button>
+    </div>
+
+    <div class="card" style="margin-top:24px">
+      <h2>جلسات امروز</h2>
+      <div id="todaySessionsQuick"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB: ENTRY ================= -->
+  <section class="tab" id="tab-entry">
+
+    <div class="card">
+      <h2 class="olive">📖 جزئیات جلسات درس</h2>
+      <p style="font-weight:700;font-size:.85rem;margin-bottom:8px">
+        برای هر جلسه تعداد تست و بقیه‌ی جزئیات رو وارد کن. همه‌چیز خودکار ذخیره میشه ✅
+      </p>
+      <div id="entrySessions"></div>
+      <hr class="fat">
+      <h2>➕ افزودن جلسه‌ی دستی</h2>
+      <div class="row">
+        <div>
+          <label>نام درس</label>
+          <input type="text" id="manSubject" placeholder="نام درس" list="subjectList">
+        </div>
+        <div>
+          <label>مبحث</label>
+          <input type="text" id="manTopic" placeholder="مبحث">
+        </div>
+      </div>
+      <div class="row row-tight">
+        <div>
+          <label>ساعت</label>
+          <input type="number" id="manH" min="0" placeholder="0">
+        </div>
+        <div>
+          <label>دقیقه</label>
+          <input type="number" id="manM" min="0" max="59" placeholder="0">
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-ghost btn-block" id="btnAddManual">➕ اضافه کن</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>🍄 روتین‌ها</h2>
+      <div id="entryRoutines"></div>
+      <div class="row">
+        <div>
+          <label>نام روتین</label>
+          <input type="text" id="rtName" placeholder="مثلاً: عروض دیداری">
+        </div>
+        <div>
+          <label>توضیح (اختیاری)</label>
+          <input type="text" id="rtDesc" placeholder="مثلاً: مرور فرمول‌ها">
+        </div>
+      </div>
+      <div class="row row-tight">
+        <div>
+          <label>ساعت</label>
+          <input type="number" id="rtH" min="0" placeholder="0">
+        </div>
+        <div>
+          <label>دقیقه</label>
+          <input type="number" id="rtM" min="0" max="59" placeholder="0">
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn btn-ghost btn-block" id="btnAddRoutine">➕ افزودن روتین</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="olive">🌤 وضعیت کلی روز</h2>
+      <label>🍄🐚 میزان رضایت: <span id="satVal" class="badge acc">–</span> از ۱۰</label>
+      <input type="range" id="genSat" min="1" max="10" step="1" value="7">
+      <label>🎧 میزان استفاده از گوشی</label>
+      <input type="text" id="genPhone" placeholder="مثلاً: ۴۵ دقیقه">
+      <label>🌿😴 میزان خواب</label>
+      <input type="text" id="genSleep" placeholder="مثلاً: ۷ ساعت">
+      <label>🔪 درس مانده</label>
+      <textarea id="genRemaining" placeholder="مثلاً: چیزی نموند 😎"></textarea>
+    </div>
+  </section>
+
+  <!-- ================= TAB: REPORT ================= -->
+  <section class="tab" id="tab-report">
+    <div class="card">
+      <h2 class="olive">📊 ساخت گزارش امروز</h2>
+      <label>📅 تاریخ گزارش (شمسی)</label>
+      <input type="text" id="reportDate">
+      <div style="margin-top:14px" class="row">
+        <button class="btn btn-start" id="btnBuildReport">🛠 ساخت گزارش امروز</button>
+        <button class="btn btn-pause" id="btnCopyReport" style="display:none">📋 کپی متن گزارش</button>
+      </div>
+      <span class="copy-ok" id="copyOk">کپی شد! ✅</span>
+    </div>
+    <div id="reportPretty"></div>
+    <div id="reportRawWrap" style="display:none">
+      <div class="card">
+        <h2>متن خام (برای تلگرام)</h2>
+        <div class="report-raw" id="reportRaw"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB: HISTORY ================= -->
+  <section class="tab" id="tab-history">
+    <div class="card">
+      <h2 class="olive">🗂 گزارش‌های روزهای قبل</h2>
+      <div id="histList"></div>
+    </div>
+    <div id="histDetail"></div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ============================================================
+   تایمر مطالعه‌ی همتا — vanilla JS, localStorage only
+   ============================================================ */
+
+const LS_TIMER = "hamta_timer_v1";
+const LS_DAYS  = "hamta_days_v1";
+
+/* ---------- helpers ---------- */
+const $ = id => document.getElementById(id);
+const FA_D = "۰۱۲۳۴۵۶۷۸۹";
+const fa = n => String(n).replace(/\d/g, d => FA_D[d]);
+const enDigits = s => String(s).replace(/[۰-۹]/g, d => String(FA_D.indexOf(d))).replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)));
+const pad2 = n => String(n).padStart(2, "0");
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+function todayKey(d = new Date()){
+  return d.getFullYear() + "-" + pad2(d.getMonth()+1) + "-" + pad2(d.getDate());
+}
+function jalaliToday(d = new Date()){
+  try{
+    return new Intl.DateTimeFormat("fa-IR-u-ca-persian", {year:"numeric",month:"long",day:"numeric"}).format(d);
+  }catch(e){ return todayKey(d); }
+}
+function jalaliOf(key){
+  const [y,m,dd] = key.split("-").map(Number);
+  return jalaliToday(new Date(y, m-1, dd));
+}
+function fmtDur(ms){
+  const totalMin = Math.round(ms / 60000);
+  if(totalMin <= 0) return "کمتر از ۱ دقیقه";
+  const h = Math.floor(totalMin / 60), m = totalMin % 60;
+  if(h > 0 && m > 0) return fa(h) + " ساعت و " + fa(m) + " دقیقه";
+  if(h > 0) return fa(h) + " ساعت";
+  return fa(m) + " دقیقه";
+}
+function toast(msg){
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.remove("show"); void t.offsetWidth;
+  t.classList.add("show");
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---------- storage ---------- */
+function loadDays(){
+  try{ return JSON.parse(localStorage.getItem(LS_DAYS)) || {}; }
+  catch(e){ return {}; }
+}
+function saveDays(){ localStorage.setItem(LS_DAYS, JSON.stringify(days)); }
+function getDay(key){
+  if(!days[key]) days[key] = {
+    sessions: [], routines: [],
+    general: { satisfaction: null, phone: "", sleep: "", remaining: "" },
+    reportDate: ""
+  };
+  return days[key];
+}
+let days = loadDays();
+
+/* ============================================================
+   ۱) تایمر — مقاوم در برابر بستن تب / خاموش شدن گوشی
+   منبع حقیقت: timestamp ها در localStorage، نه شمارنده‌ی تجمعی
+   ============================================================ */
+let timer = loadTimer();
+function loadTimer(){
+  try{
+    const t = JSON.parse(localStorage.getItem(LS_TIMER));
+    if(t && ["running","paused"].includes(t.state)) return t;
+  }catch(e){}
+  return { state:"idle", subject:"", topic:"", startTs:null, acc:0 };
+}
+function saveTimer(){ localStorage.setItem(LS_TIMER, JSON.stringify(timer)); }
+function elapsedMs(){
+  return timer.acc + (timer.state === "running" ? Date.now() - timer.startTs : 0);
+}
+
+function renderTimerDisplay(){
+  const ms = elapsedMs();
+  const s = Math.floor(ms / 1000);
+  const h = Math.floor(s/3600), m = Math.floor((s%3600)/60), sec = s%60;
+  $("timerDisplay").innerHTML =
+    pad2(h) + '<span class="colon">:</span>' + pad2(m) + '<span class="colon">:</span>' + pad2(sec);
+  $("timerDisplay").classList.toggle("running", timer.state === "running");
+}
+function renderTimerUI(){
+  const st = timer.state;
+  $("btnStart").style.display  = st === "idle"    ? "" : "none";
+  $("btnPause").style.display  = st === "running" ? "" : "none";
+  $("btnResume").style.display = st === "paused"  ? "" : "none";
+  $("btnStop").style.display   = (st === "running" || st === "paused") ? "" : "none";
+  const subEl = $("timerSubject"), stEl = $("timerState");
+  if(st === "idle"){
+    subEl.style.display = "none"; stEl.style.display = "none";
+    $("inpSubject").disabled = false; $("inpTopic").disabled = false;
+  }else{
+    subEl.style.display = "";
+    subEl.textContent = "📖 " + timer.subject + (timer.topic ? " — " + timer.topic : "");
+    stEl.style.display = "";
+    stEl.textContent = st === "running" ? "در حال مطالعه 🔥" : "توقف موقت ⏸";
+    stEl.className = "timer-state " + (st === "running" ? "st-running" : "st-paused");
+    $("inpSubject").value = timer.subject;
+    $("inpTopic").value = timer.topic;
+    $("inpSubject").disabled = true; $("inpTopic").disabled = true;
+  }
+  renderTimerDisplay();
+}
+
+let tick = null;
+function startTick(){
+  stopTick();
+  tick = setInterval(renderTimerDisplay, 500);
+}
+function stopTick(){ if(tick){ clearInterval(tick); tick = null; } }
+
+$("btnStart").addEventListener("click", () => {
+  const subject = $("inpSubject").value.trim();
+  if(!subject){
+    $("inpSubject").classList.add("shake");
+    setTimeout(()=>$("inpSubject").classList.remove("shake"), 400);
+    $("inpSubject").focus();
+    toast("اول اسم درس رو بنویس 📖");
+    return;
+  }
+  $("btnStart").classList.add("shake");
+  setTimeout(()=>$("btnStart").classList.remove("shake"), 400);
+  timer = { state:"running", subject, topic: $("inpTopic").value.trim(), startTs: Date.now(), acc: 0 };
+  saveTimer(); renderTimerUI(); startTick();
+});
+$("btnPause").addEventListener("click", () => {
+  if(timer.state !== "running") return;
+  timer.acc += Date.now() - timer.startTs;
+  timer.startTs = null;
+  timer.state = "paused";
+  saveTimer(); renderTimerUI(); stopTick();
+});
+$("btnResume").addEventListener("click", () => {
+  if(timer.state !== "paused") return;
+  timer.startTs = Date.now();
+  timer.state = "running";
+  saveTimer(); renderTimerUI(); startTick();
+});
+$("btnStop").addEventListener("click", () => {
+  if(timer.state === "idle") return;
+  const dur = elapsedMs();
+  const day = getDay(todayKey());
+  day.sessions.push({
+    id: uid(),
+    subject: timer.subject,
+    topic: timer.topic,
+    durationMs: dur,
+    ts: Date.now(),
+    tests: { total: null, correct: null, wrong: null, blank: null },
+    percent: null,   /* درصد دستی؛ اگر null باشه خودکار حساب میشه */
+    note: ""
+  });
+  saveDays();
+  timer = { state:"idle", subject:"", topic:"", startTs:null, acc:0 };
+  saveTimer(); stopTick();
+  $("inpSubject").value = ""; $("inpTopic").value = "";
+  renderTimerUI(); renderQuickSessions(); renderEntry();
+  toast("جلسه ذخیره شد ✅ (" + fmtDur(dur) + ")");
+});
+
+/* هر بار که تب دوباره دیده میشه، زمان دقیق رو از timestamp حساب کن */
+document.addEventListener("visibilitychange", () => {
+  if(!document.hidden){
+    renderTimerDisplay();
+    if(timer.state === "running") startTick();
+  }
+});
+window.addEventListener("pageshow", renderTimerDisplay);
+
+/* ---------- لیست سریع جلسات امروز در تب تایمر ---------- */
+function renderQuickSessions(){
+  const day = days[todayKey()];
+  const box = $("todaySessionsQuick");
+  if(!day || !day.sessions.length){
+    box.innerHTML = '<div class="empty-msg">هنوز جلسه‌ای ثبت نشده. تایمر رو بزن! 🚀</div>';
+    return;
+  }
+  box.innerHTML = day.sessions.map(s => `
+    <div class="session-item">
+      <div class="head">
+        <span class="title">📖 ${esc(s.subject)}${s.topic ? " — " + esc(s.topic) : ""}</span>
+        <span class="badge">${fmtDur(s.durationMs)}</span>
+      </div>
+    </div>`).join("");
+  refreshSubjectDatalist();
+}
+function refreshSubjectDatalist(){
+  const names = new Set();
+  Object.values(days).forEach(d => d.sessions.forEach(s => names.add(s.subject)));
+  $("subjectList").innerHTML = [...names].map(n => `<option value="${esc(n)}">`).join("");
+}
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+/* ============================================================
+   ۲) تب افزودن گزارش
+   ============================================================ */
+function autoPercent(t){
+  /* فرمول استاندارد کنکور: (۳×صحیح − غلط) ÷ (۳×کل) ×۱۰۰ */
+  const total = num(t.total), c = num(t.correct), w = num(t.wrong);
+  if(total == null || total <= 0 || (c == null && w == null)) return null;
+  const p = ((3*(c||0) - (w||0)) / (3*total)) * 100;
+  return Math.round(p * 10) / 10;
+}
+function num(v){
+  if(v === null || v === undefined || v === "") return null;
+  const n = Number(enDigits(v));
+  return isNaN(n) ? null : n;
+}
+function effPercent(s){
+  return s.percent !== null && s.percent !== "" ? num(s.percent) : autoPercent(s.tests);
+}
+
+function renderEntry(){
+  const day = getDay(todayKey());
+  const box = $("entrySessions");
+  if(!day.sessions.length){
+    box.innerHTML = '<div class="empty-msg">هنوز جلسه‌ای برای امروز نیست. از تب تایمر شروع کن یا پایین دستی اضافه کن 👇</div>';
+  }else{
+    box.innerHTML = day.sessions.map((s, i) => {
+      const ap = autoPercent(s.tests);
+      return `
+      <div class="session-item" data-id="${s.id}">
+        <div class="head">
+          <span class="title">${fa(i+1)}. 📖 ${esc(s.subject)}${s.topic ? " — 🪺 " + esc(s.topic) : ""}</span>
+          <span>
+            <span class="badge">${fmtDur(s.durationMs)}</span>
+            <button class="del-x" data-del-session="${s.id}">حذف ✕</button>
+          </span>
+        </div>
+        <div class="mini-grid">
+          <div><label>تست کل</label><input type="number" min="0" data-f="total" data-id="${s.id}" value="${s.tests.total ?? ""}"></div>
+          <div><label>صحیح ✅</label><input type="number" min="0" data-f="correct" data-id="${s.id}" value="${s.tests.correct ?? ""}"></div>
+          <div><label>غلط ❌</label><input type="number" min="0" data-f="wrong" data-id="${s.id}" value="${s.tests.wrong ?? ""}"></div>
+          <div><label>سفید ⭕️</label><input type="number" min="0" data-f="blank" data-id="${s.id}" value="${s.tests.blank ?? ""}"></div>
+          <div><label>درصد ٪</label><input type="text" data-f="percent" data-id="${s.id}" value="${s.percent ?? ""}" placeholder="${ap ?? "خودکار"}"></div>
+        </div>
+        <div class="pct-auto" data-ap="${s.id}">${ap !== null ? "درصد خودکار: " + fa(ap) + "٪ (با احتساب نمره‌ی منفی)" : "برای محاسبه‌ی خودکار درصد، تست کل و صحیح/غلط رو وارد کن"}</div>
+        <label style="margin-top:8px">🌥 توضیح اضافه</label>
+        <input type="text" data-f="note" data-id="${s.id}" value="${esc(s.note || "")}" placeholder="مثلاً: خیلی درس طولانی و مفهومی بود">
+      </div>`;
+    }).join("");
+  }
+
+  /* روتین‌ها */
+  const rbox = $("entryRoutines");
+  if(!day.routines.length){
+    rbox.innerHTML = '<div class="empty-msg" style="margin-bottom:12px">هنوز روتینی ثبت نشده 🍄</div>';
+  }else{
+    rbox.innerHTML = day.routines.map(r => `
+      <div class="session-item">
+        <div class="head">
+          <span class="title">🍄 ${esc(r.name)}${r.desc ? " — 🌥 " + esc(r.desc) : ""}</span>
+          <span>
+            <span class="badge">${fmtDur(r.durationMs)}</span>
+            <button class="del-x" data-del-routine="${r.id}">حذف ✕</button>
+          </span>
+        </div>
+      </div>`).join("");
+  }
+
+  /* فیلدهای عمومی */
+  const g = day.general;
+  if(g.satisfaction !== null) $("genSat").value = g.satisfaction;
+  $("satVal").textContent = g.satisfaction !== null ? fa(g.satisfaction) : fa($("genSat").value);
+  $("genPhone").value = g.phone || "";
+  $("genSleep").value = g.sleep || "";
+  $("genRemaining").value = g.remaining || "";
+}
+
+/* ذخیره‌ی خودکار فیلدهای هر جلسه (event delegation) */
+$("entrySessions").addEventListener("input", e => {
+  const f = e.target.dataset.f, id = e.target.dataset.id;
+  if(!f || !id) return;
+  const day = getDay(todayKey());
+  const s = day.sessions.find(x => x.id === id);
+  if(!s) return;
+  const v = e.target.value.trim();
+  if(f === "note")        s.note = v;
+  else if(f === "percent") s.percent = v === "" ? null : v;
+  else                     s.tests[f] = v === "" ? null : num(v);
+  saveDays();
+  /* آپدیت زنده‌ی درصد خودکار */
+  const ap = autoPercent(s.tests);
+  const apEl = document.querySelector(`[data-ap="${id}"]`);
+  if(apEl) apEl.textContent = ap !== null
+    ? "درصد خودکار: " + fa(ap) + "٪ (با احتساب نمره‌ی منفی)"
+    : "برای محاسبه‌ی خودکار درصد، تست کل و صحیح/غلط رو وارد کن";
+  const pctInp = document.querySelector(`input[data-f="percent"][data-id="${id}"]`);
+  if(pctInp) pctInp.placeholder = ap ?? "خودکار";
+});
+$("entrySessions").addEventListener("click", e => {
+  const id = e.target.dataset.delSession;
+  if(!id) return;
+  if(!confirm("این جلسه حذف بشه؟")) return;
+  const day = getDay(todayKey());
+  day.sessions = day.sessions.filter(s => s.id !== id);
+  saveDays(); renderEntry(); renderQuickSessions();
+});
+$("entryRoutines").addEventListener("click", e => {
+  const id = e.target.dataset.delRoutine;
+  if(!id) return;
+  if(!confirm("این روتین حذف بشه؟")) return;
+  const day = getDay(todayKey());
+  day.routines = day.routines.filter(r => r.id !== id);
+  saveDays(); renderEntry();
+});
+
+/* جلسه‌ی دستی */
+$("btnAddManual").addEventListener("click", () => {
+  const subject = $("manSubject").value.trim();
+  if(!subject){ toast("نام درس رو بنویس 📖"); return; }
+  const h = num($("manH").value) || 0, m = num($("manM").value) || 0;
+  const day = getDay(todayKey());
+  day.sessions.push({
+    id: uid(), subject, topic: $("manTopic").value.trim(),
+    durationMs: (h*60 + m) * 60000, ts: Date.now(),
+    tests: { total:null, correct:null, wrong:null, blank:null },
+    percent: null, note: ""
+  });
+  saveDays();
+  $("manSubject").value = $("manTopic").value = $("manH").value = $("manM").value = "";
+  renderEntry(); renderQuickSessions();
+  toast("جلسه اضافه شد ✅");
+});
+
+/* روتین جدید */
+$("btnAddRoutine").addEventListener("click", () => {
+  const name = $("rtName").value.trim();
+  if(!name){ toast("اسم روتین رو بنویس 🍄"); return; }
+  const h = num($("rtH").value) || 0, m = num($("rtM").value) || 0;
+  const day = getDay(todayKey());
+  day.routines.push({ id: uid(), name, desc: $("rtDesc").value.trim(), durationMs: (h*60 + m) * 60000 });
+  saveDays();
+  $("rtName").value = $("rtDesc").value = $("rtH").value = $("rtM").value = "";
+  renderEntry();
+  toast("روتین اضافه شد ✅");
+});
+
+/* فیلدهای عمومی روز */
+$("genSat").addEventListener("input", e => {
+  const day = getDay(todayKey());
+  day.general.satisfaction = Number(e.target.value);
+  $("satVal").textContent = fa(e.target.value);
+  saveDays();
+});
+["genPhone","genSleep","genRemaining"].forEach(id => {
+  $(id).addEventListener("input", e => {
+    const day = getDay(todayKey());
+    const map = { genPhone:"phone", genSleep:"sleep", genRemaining:"remaining" };
+    day.general[map[id]] = e.target.value;
+    saveDays();
+  });
+});
+
+/* ============================================================
+   ۳) تولید گزارش
+   ============================================================ */
+function buildReportText(day, dateStr){
+  const L = [];
+  L.push("گزارش‌کار:(" + dateStr + ")");
+  L.push("");
+  day.sessions.forEach(s => {
+    L.push("📖نام‌درس: " + s.subject);
+    L.push("🪺درس: " + (s.topic || ""));
+    const t = s.tests;
+    if(num(t.total) !== null){
+      let detail = fa(t.total) + "(" + fa(t.correct ?? 0) + "✅" + fa(t.wrong ?? 0) + "❌";
+      if(num(t.blank) !== null && num(t.blank) > 0) detail += fa(t.blank) + "⭕️";
+      detail += ")";
+      L.push("🍄تعداد‌تست: " + detail);
+    }else{
+      L.push("🍄تعداد‌تست: ");
+    }
+    const p = effPercent(s);
+    L.push("🪴درصـــد: " + (p !== null ? fa(p) + "٪" : ""));
+    L.push("🪷تایم‌مطالعه: " + fmtDur(s.durationMs));
+    if(s.note) L.push("🌥| " + s.note);
+    L.push("");
+  });
+  day.routines.forEach(r => {
+    L.push("🍄روتیــــن: " + r.name);
+    L.push("🌥| " + (r.desc || r.name) + " = " + fmtDur(r.durationMs));
+    L.push("");
+  });
+  const totalMs = day.sessions.reduce((a,s)=>a+s.durationMs,0) + day.routines.reduce((a,r)=>a+r.durationMs,0);
+  const totalTests = day.sessions.reduce((a,s)=>a+(num(s.tests.total)||0),0);
+  const g = day.general;
+  L.push("⌛️✨کل‌ساعت‌مطالعه: " + fmtDur(totalMs));
+  L.push("📚تعداد‌تست: " + (totalTests > 0 ? fa(totalTests) : ""));
+  L.push("🍄🐚میزان‌رضایت: " + (g.satisfaction !== null ? fa(g.satisfaction) + " از ۱۰" : ""));
+  L.push("🎧میزان‌استفاده‌از‌گوشی: " + (g.phone || ""));
+  L.push("🌿😴میزان‌خواب: " + (g.sleep || ""));
+  L.push("🔪درس‌مانده: " + (g.remaining || ""));
+  return L.join("\n");
+}
+
+function buildPrettyHTML(day, dateStr){
+  let html = `<div class="report-date-banner">📅 گزارش‌کار — ${esc(dateStr)}</div>`;
+  day.sessions.forEach(s => {
+    const t = s.tests, p = effPercent(s);
+    let testLine = "";
+    if(num(t.total) !== null){
+      testLine = fa(t.total) + " (" + fa(t.correct ?? 0) + "✅ " + fa(t.wrong ?? 0) + "❌" +
+        ((num(t.blank) !== null && num(t.blank) > 0) ? " " + fa(t.blank) + "⭕️" : "") + ")";
+    }
+    html += `
+    <div class="report-card">
+      <div class="line">📖 <b>نام‌درس:</b> ${esc(s.subject)}</div>
+      <div class="line">🪺 <b>درس:</b> ${esc(s.topic || "—")}</div>
+      <div class="line">🍄 <b>تعداد تست:</b> ${testLine || "—"}</div>
+      <div class="line">🪴 <b>درصد:</b> ${p !== null ? fa(p) + "٪" : "—"}</div>
+      <div class="line">🪷 <b>تایم مطالعه:</b> ${fmtDur(s.durationMs)}</div>
+      ${s.note ? `<div class="line">🌥 ${esc(s.note)}</div>` : ""}
+    </div>`;
+  });
+  day.routines.forEach(r => {
+    html += `
+    <div class="report-card">
+      <div class="line">🍄 <b>روتین:</b> ${esc(r.name)}</div>
+      <div class="line">🌥 ${esc(r.desc || r.name)} = ${fmtDur(r.durationMs)}</div>
+    </div>`;
+  });
+  const totalMs = day.sessions.reduce((a,s)=>a+s.durationMs,0) + day.routines.reduce((a,r)=>a+r.durationMs,0);
+  const totalTests = day.sessions.reduce((a,s)=>a+(num(s.tests.total)||0),0);
+  const g = day.general;
+  html += `
+  <div class="report-card total">
+    <div class="line">⌛️✨ <b>کل ساعت مطالعه:</b> ${fmtDur(totalMs)}</div>
+    <div class="line">📚 <b>تعداد تست:</b> ${totalTests > 0 ? fa(totalTests) : "—"}</div>
+    <div class="line">🍄🐚 <b>میزان رضایت:</b> ${g.satisfaction !== null ? fa(g.satisfaction) + " از ۱۰" : "—"}</div>
+    <div class="line">🎧 <b>گوشی:</b> ${esc(g.phone || "—")}</div>
+    <div class="line">🌿😴 <b>خواب:</b> ${esc(g.sleep || "—")}</div>
+    <div class="line">🔪 <b>درس مانده:</b> ${esc(g.remaining || "—")}</div>
+  </div>`;
+  return html;
+}
+
+let lastReportText = "";
+$("btnBuildReport").addEventListener("click", () => {
+  const day = getDay(todayKey());
+  if(!day.sessions.length && !day.routines.length){
+    toast("هنوز هیچ جلسه یا روتینی برای امروز ثبت نشده 🤔");
+    return;
+  }
+  const dateStr = $("reportDate").value.trim() || jalaliToday();
+  day.reportDate = dateStr;
+  saveDays();
+  lastReportText = buildReportText(day, dateStr);
+  $("reportRaw").textContent = lastReportText;
+  $("reportRawWrap").style.display = "";
+  $("reportPretty").innerHTML = buildPrettyHTML(day, dateStr);
+  $("btnCopyReport").style.display = "";
+  $("btnBuildReport").classList.add("shake");
+  setTimeout(()=>$("btnBuildReport").classList.remove("shake"), 400);
+});
+
+$("btnCopyReport").addEventListener("click", async () => {
+  if(!lastReportText) return;
+  try{
+    await navigator.clipboard.writeText(lastReportText);
+  }catch(e){
+    /* fallback برای مرورگرهای قدیمی / http */
+    const ta = document.createElement("textarea");
+    ta.value = lastReportText;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+  }
+  const ok = $("copyOk");
+  ok.style.display = "inline-block";
+  setTimeout(()=> ok.style.display = "none", 2000);
+  toast("متن گزارش کپی شد 📋 حالا توی تلگرام پیستش کن!");
+});
+
+/* ============================================================
+   ۴) تاریخچه
+   ============================================================ */
+function renderHistory(){
+  const keys = Object.keys(days).sort().reverse();
+  const list = $("histList");
+  const items = keys.filter(k => days[k].sessions.length || days[k].routines.length);
+  if(!items.length){
+    list.innerHTML = '<div class="empty-msg">هنوز گزارشی ثبت نشده 🗂</div>';
+    $("histDetail").innerHTML = "";
+    return;
+  }
+  list.innerHTML = items.map(k => {
+    const d = days[k];
+    const totalMs = d.sessions.reduce((a,s)=>a+s.durationMs,0) + d.routines.reduce((a,r)=>a+r.durationMs,0);
+    return `<div class="hist-item" data-day="${k}">
+      <span>📅 ${esc(d.reportDate || jalaliOf(k))}${k === todayKey() ? ' <span class="badge acc">امروز</span>' : ""}</span>
+      <span class="badge">${fmtDur(totalMs)}</span>
+    </div>`;
+  }).join("");
+}
+$("histList").addEventListener("click", e => {
+  const item = e.target.closest(".hist-item");
+  if(!item) return;
+  const k = item.dataset.day;
+  const d = days[k];
+  const dateStr = d.reportDate || jalaliOf(k);
+  const text = buildReportText(d, dateStr);
+  $("histDetail").innerHTML = `
+    ${buildPrettyHTML(d, dateStr)}
+    <div class="card">
+      <h2>متن خام</h2>
+      <div class="report-raw">${esc(text)}</div>
+      <div style="margin-top:12px">
+        <button class="btn btn-pause btn-block" id="btnCopyHist">📋 کپی متن این گزارش</button>
+      </div>
+    </div>`;
+  $("btnCopyHist").addEventListener("click", async () => {
+    try{ await navigator.clipboard.writeText(text); }
+    catch(err){
+      const ta = document.createElement("textarea");
+      ta.value = text; document.body.appendChild(ta);
+      ta.select(); document.execCommand("copy"); ta.remove();
+    }
+    toast("کپی شد 📋");
+  });
+  $("histDetail").scrollIntoView({behavior:"smooth"});
+});
+
+/* ============================================================
+   تب‌ها
+   ============================================================ */
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll("section.tab").forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    const sec = $("tab-" + btn.dataset.tab);
+    sec.classList.add("active");
+    /* re-trigger throw-in animation */
+    sec.querySelectorAll(".card").forEach(c => { c.style.animation = "none"; void c.offsetWidth; c.style.animation = ""; });
+    if(btn.dataset.tab === "entry")   renderEntry();
+    if(btn.dataset.tab === "history") renderHistory();
+    if(btn.dataset.tab === "report" && !$("reportDate").value) $("reportDate").value = jalaliToday();
+  });
+});
+
+/* ============================================================
+   init
+   ============================================================ */
+$("reportDate").value = jalaliToday();
+renderTimerUI();
+renderQuickSessions();
+renderEntry();
+refreshSubjectDatalist();
+if(timer.state === "running") startTick();
+</script>
+</body>
+</html>
